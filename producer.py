@@ -68,7 +68,8 @@ def produce_record(bootstrap_servers: Iterable[str], topic: str, record: dict) -
         value_serializer=json_serializer,
     )
     try:
-        producer.send(topic, value=record).get(timeout=30)
+        future = producer.send(topic, value=record)
+        future.get(timeout=10)
         producer.flush()
     finally:
         producer.close()
